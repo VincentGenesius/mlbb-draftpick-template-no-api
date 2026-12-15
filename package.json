@@ -1,0 +1,17 @@
+{
+  "name": "template-ml-main",
+  "version": "1.0.0",
+  "description": "Template ini adalah proyek sederhana berbasis **HTML, CSS, dan JavaScript** yang dirancang untuk kebutuhan tampilan awal (UI) sistem **draft pick** dalam game atau simulasi tim.   Cocok digunakan sebagai kerangka awal bagi pengembang yang ingin membangun sistem pemilihan karakter atau pemain secara interaktif.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,0 +1,74 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --font-bebas: "bebas neue", sans-serif;
+  --animate-fly-in: flyIn 0.5s ease-in-out;
+  --animate-fly-out: flyOut 0.5s ease-in-out;
+}
+
+@font-face {
+  font-family: "bebas neue";
+  src: url("../Assets/Font/BebasNeue-Regular.otf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@keyframes flyIn {
+  0% {
+    opacity: 0.25;
+    transform: translateY(180px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flyOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(180px);
+  }
+}
+
+@layer base {
+  body {
+    font-family: var(--font-bebas);
+    background-color: #00ff62;
+  }
+}
+
+.fly-in {
+  animation: var(--animate-fly-in);
+}
+
+.fly-out {
+  animation: var(--animate-fly-out);
+}
+
+.is-banned {
+  filter: grayscale(100%) brightness(60%);
+}
+
+/* Item dropdown hasil pencarian hero */
+.dropdown-item {
+  padding: 6px 8px;
+  cursor: pointer;
+  color: #0f172a;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item:hover {
+  background-color: #e0f2fe;
+}

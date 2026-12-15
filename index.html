@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MLBB DRAFT AND BAN TOOL (NO API)</title>
+    <link rel="stylesheet" href="./src/output.css" />
+  </head>
+  <body class="min-h-screen p-3 select-none">
+    <!-- ==================== BROADCAST / DRAFT BOARD ==================== -->
+    <main class="w-fit mx-auto shadow-2xl border border-white/25 bg-slate-950/90">
+      <!-- BAN ROW (Total width: 304 + 340 + 302 + 340 + 304 = 1590px) -->
+      <div class="ban flex items-stretch w-[1590px]">
+        <!-- Blue Side Name -->
+        <div
+          class="teamnameblue w-[304px] h-[68px] bg-[url('../Assets/Background/background-left-team.png')] bg-center bg-cover flex items-center justify-center px-3 border-r border-black/30 shrink-0"
+        >
+          <div
+            class="team-name-display text-[44px] leading-none font-normal tracking-wide text-center text-white truncate"
+            id="teamNameDisplay1"
+          >
+            Blue Side
+          </div>
+        </div>
+
+        <!-- Blue Bans (6 - 10) -->
+        <div class="flex shrink-0">
+          <div
+            class="ban1 w-[68px] h-[68px] bg-slate-800 bg-[url('../Assets/Other/ban.png')] bg-center bg-cover grayscale border-r border-black/30 overflow-hidden shrink-0"
+          >
+            <div id="image-display-6" class="image-display w-full h-full"></div>
+          </div>
+          <div
+            class="ban1 w-[68px] h-[68px] bg-slate-800 bg-[url('../Assets/Other/ban.png')] bg-center bg-cover grayscale border-r border-black/30 overflow-hidden shrink-0"
+          >
+            <div id="image-display-7" class="image-display w-full h-full"></div>
+          </div>
+          <div
+            class="ban1 w-[68px] h-[68px] bg-slate-800 bg-[url('../Assets/Other/ban.png')] bg-center bg-cover grayscale border-r border-black/30 overflow-hidden shrink-0"
+          >
+            <div id="image-display-8" class="image-display w-full h-full"></div>
+          </div>
+          <div
+            class="ban1 w-[68px] h-[68px] bg-slate-800 bg-[url('../Assets/Other/ban.png')] bg-center bg-cover grayscale border-r border-black/30 overflow-hidden shrink-0"
+          >
+            <div id="image-display-9" class="image-display w-full h-full"></div>
+          </div>
+          <div
+            class="ban1 w-[68px] h-[68px] bg-slate-800 bg-[url('../Assets/Other/ban.png')] bg-center bg-cover grayscale border-r border-black/30 overflow-hidden shrink-0"
+          >
+            <div id="image-display-10" class="image-display w-full h-full"></div>
+          </div>
+        </div>
+
+        <!-- Tournament Name Banner -->
+        <div
+          class="tournamentname w-[302px] h-[68px] bg-[url('../Assets/Other/Name.png')] bg-[length:105%] bg-center px-3 flex items-center justify-center overflow-hidden shrink-0"
+        >
+        
+          <p
+            id="tournamentnameOutput"
+            class="tournamentnamemid text-[28px] leading-none font-normal tracking-wide text-center text-white truncate"
+          ></p>
+        </div>
+
+        <!-- Red Bans (20 - 16) -->
+        <div class="flex shrink-0">
+          <div
+            class="ban1 w-[68px] h-[68px] bg-slate-800 bg-[url('../Assets/Other/ban.png')] bg-center bg-cover grayscale border-l border-black/30 overflow-hidden shrink-0"
+          >
+            <div id="image-display-20" class="image-display w-full h-full"></div>
+          </div>
+          <div
+            class="ban1 w-[68px] h-[68px] bg-slate-800 bg-[url('../Assets/Other/ban.png')] bg-center bg-cover grayscale border-l border-black/30 overflow-hidden shrink-0"
+          >
+            <div id="image-display-19" class="image-display w-full h-full"></div>
+          </div>
+          <div
+            class="ban1 w-[68px] h-[68px] bg-slate-800 bg-[url('../Assets/Other/ban.png')] bg-center bg-cover grayscale border-l border-black/30 overflow-hidden shrink-0"
+          >
+            <div id="image-display-18" class="image-display w-full h-full"></div>
+          </div>
+          <div
+            class="ban1 w-[68px] h-[68px] bg-slate-800 bg-[url('../Assets/Other/ban.png')] bg-center bg-cover grayscale border-l border-black/30 overflow-hidden shrink-0"
+          >
+            <div id="image-display-17" class="image-display w-full h-full"></div>
+          </div>
+          <div
+            class="ban1 w-[68px] h-[68px] bg-slate-800 bg-[url('../Assets/Other/ban.png')] bg-center bg-cover grayscale border-l border-black/30 overflow-hidden shrink-0"
+          >
+            <div id="image-display-16" class="image-display w-full h-full"></div>
+          </div>
+        </div>
+
+        <!-- Red Side Name -->
+        <div
+          class="teamnamered w-[304px] h-[68px] bg-[url('../Assets/Background/background-right-team.png')] bg-center bg-cover flex items-center justify-center px-3 border-l border-black/30 shrink-0"
+        >
+          <div
+            class="team-name-display text-[44px] leading-none font-normal tracking-wide text-center text-white truncate"
+            id="teamNameDisplay2"
+          >
+            Red Side
+          </div>
+        </div>
+      </div>
+
+      <!-- PICK ROW (Total width: 650 + 290 + 650 = 1590px) -->
+      <div class="pick flex items-stretch w-[1590px] border-t border-black/40">
+        <!-- Blue Picks (1 - 5) -->
+        <div
+          class="pick1 w-[130px] h-[210px] bg-violet-900 bg-[url('../Assets/Other/Polos.png')] bg-center bg-[length:110%] flex flex-col border-r border-black/30 overflow-hidden shrink-0"
+        >
+          <div
+            class="nameholder w-full h-[24px] px-1.5 flex justify-center items-center bg-[#18181b]/95 text-[15px] tracking-wide text-white shrink-0 border-b border-white/10"
+          >
+            <h2 class="sr-only">Blue 1</h2>
+            <div id="outputContainer" class="truncate">
+              <p id="output1" class="truncate"></p>
+            </div>
+          </div>
+          <div
+            id="image-display-1"
+            class="image-display flex-1 w-full overflow-hidden"
+          ></div>
+        </div>
+
+        <div
+          class="pick1 w-[130px] h-[210px] bg-violet-900 bg-[url('../Assets/Other/Polos.png')] bg-center bg-[length:110%] flex flex-col border-r border-black/30 overflow-hidden shrink-0"
+        >
+          <div
+            class="nameholder w-full h-[24px] px-1.5 flex justify-center items-center bg-[#18181b]/95 text-[15px] tracking-wide text-white shrink-0 border-b border-white/10"
+          >
+            <h2 class="sr-only">Blue 2</h2>
+            <div id="outputContainer" class="truncate">
+              <p id="output2" class="truncate"></p>
+            </div>
+          </div>
+          <div
+            id="image-display-2"
+            class="image-display flex-1 w-full overflow-hidden"
+          ></div>
+        </div>
+
+        <div
+          class="pick1 w-[130px] h-[210px] bg-violet-900 bg-[url('../Assets/Other/Polos.png')] bg-center bg-[length:110%] flex flex-col border-r border-black/30 overflow-hidden shrink-0"
+        >
+          <div
+            class="nameholder w-full h-[24px] px-1.5 flex justify-center items-center bg-[#18181b]/95 text-[15px] tracking-wide text-white shrink-0 border-b border-white/10"
+          >
+            <h2 class="sr-only">Blue 3</h2>
+            <div id="outputContainer" class="truncate">
+              <p id="output3" class="truncate"></p>
+            </div>
+          </div>
+          <div
+            id="image-display-3"
+            class="image-display flex-1 w-full overflow-hidden"
+          ></div>
+        </div>
+
+        <div
+          class="pick1 w-[130px] h-[210px] bg-violet-900 bg-[url('../Assets/Other/Polos.png')] bg-center bg-[length:110%] flex flex-col border-r border-black/30 overflow-hidden shrink-0"
+        >
+          <div
+            class="nameholder w-full h-[24px] px-1.5 flex justify-center items-center bg-[#18181b]/95 text-[15px] tracking-wide text-white shrink-0 border-b border-white/10"
+          >
+            <h2 class="sr-only">Blue 4</h2>
+            <div id="outputContainer" class="truncate">
+              <p id="output4" class="truncate"></p>
+            </div>
+          </div>
+          <div
+            id="image-display-4"
+            class="image-display flex-1 w-full overflow-hidden"
+          ></div>
+        </div>
+
+        <div
+          class="pick1 w-[130px] h-[210px] bg-violet-900 bg-[url('../Assets/Other/Polos.png')] bg-center bg-[length:110%] flex flex-col border-r border-black/30 overflow-hidden shrink-0"
+        >
+          <div
+            class="nameholder w-full h-[24px] px-1.5 flex justify-center items-center bg-[#18181b]/95 text-[15px] tracking-wide text-white shrink-0 border-b border-white/10"
+          >
+            <h2 class="sr-only">Blue 5</h2>
+            <div id="outputContainer" class="truncate">
+              <p id="output5" class="truncate"></p>
+            </div>
+          </div>
+          <div
+            id="image-display-5"
+            class="image-display flex-1 w-full overflow-hidden"
+          ></div>
+        </div>
+
+        <!-- Center Tournament Info & Score -->
+        <div
+          class="tournamentinfo w-[290px] h-[210px] bg-[url('../Assets/Other/Info.png')] bg-[length:110%] bg-center flex flex-col justify-between items-center py-2.5 px-3 relative shrink-0"
+        >
+          <div class="tournamentlogo w-[140px] h-[64px] flex items-center justify-center overflow-hidden">
+            <img
+              class="logoprop max-w-full max-h-full object-contain"
+              src="../Assets/Other/smk.png"
+              alt="Logo Turnamen"
+            />
+          </div>
+
+          <div class="bluevsred w-full flex items-center justify-between gap-2 relative my-auto">
+            <div class="teamclass teamclassblue flex-1 min-w-0">
+              <div
+                class="team-class-display text-[20px] leading-tight tracking-wide text-center text-white truncate"
+                id="teamClassDisplay1"
+              >
+                Blue Side
+              </div>
+            </div>
+
+            <img
+              class="vsprop w-[64px] h-[64px] object-contain shrink-0"
+              src="../Assets/Other/vs.png"
+              alt="VS"
+            />
+
+            <div class="teamclass teamclassred flex-1 min-w-0">
+              <div
+                class="team-class-display text-[20px] leading-tight tracking-wide text-center text-white truncate"
+                id="teamClassDisplay2"
+              >
+                Red Side
+              </div>
+            </div>
+          </div>
+
+          <!-- Win Indicators (BO3) -->
+          <div class="winlose w-full flex items-center justify-between px-1">
+            <div class="win1 flex items-center gap-1">
+              <div class="w w-[26px] h-[10px] bg-white/25 overflow-hidden rounded-[2px]">
+                <div class="wimg w-full h-full">
+                  <img
+                    id="extraImage1"
+                    src="../Assets/Other/win.png"
+                    alt="Extra Image 1"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <div class="w w-[26px] h-[10px] bg-white/25 overflow-hidden rounded-[2px]">
+                <div class="wimg w-full h-full">
+                  <img
+                    id="extraImage2"
+                    src="../Assets/Other/win.png"
+                    alt="Extra Image 2"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="midwin w-6"></div>
+
+            <div class="win1 flex items-center gap-1">
+              <div class="w w-[26px] h-[10px] bg-white/25 overflow-hidden rounded-[2px]">
+                <div class="wimg w-full h-full">
+                  <img
+                    id="extraImage6"
+                    src="../Assets/Other/win.png"
+                    alt="Extra Image 6"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <div class="w w-[26px] h-[10px] bg-white/25 overflow-hidden rounded-[2px]">
+                <div class="wimg w-full h-full">
+                  <img
+                    id="extraImage5"
+                    src="../Assets/Other/win.png"
+                    alt="Extra Image 5"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Red Picks (10 - 6) -->
+        <div
+          class="pick1 w-[130px] h-[210px] bg-violet-900 bg-[url('../Assets/Other/Polos.png')] bg-center bg-[length:110%] flex flex-col border-l border-black/30 overflow-hidden shrink-0"
+        >
+          <div
+            class="nameholder w-full h-[24px] px-1.5 flex justify-center items-center bg-[#18181b]/95 text-[15px] tracking-wide text-white shrink-0 border-b border-white/10"
+          >
+            <h2 class="sr-only">Red 1</h2>
+            <div id="outputContainer" class="truncate">
+              <p id="output10" class="truncate"></p>
+            </div>
+          </div>
+          <div
+            id="image-display-15"
+            class="image-display flex-1 w-full overflow-hidden"
+          ></div>
+        </div>
+
+        <div
+          class="pick1 w-[130px] h-[210px] bg-violet-900 bg-[url('../Assets/Other/Polos.png')] bg-center bg-[length:110%] flex flex-col border-l border-black/30 overflow-hidden shrink-0"
+        >
+          <div
+            class="nameholder w-full h-[24px] px-1.5 flex justify-center items-center bg-[#18181b]/95 text-[15px] tracking-wide text-white shrink-0 border-b border-white/10"
+          >
+            <h2 class="sr-only">Red 2</h2>
+            <div id="outputContainer" class="truncate">
+              <p id="output9" class="truncate"></p>
+            </div>
+          </div>
+          <div
+            id="image-display-14"
+            class="image-display flex-1 w-full overflow-hidden"
+          ></div>
+        </div>
+
+        <div
+          class="pick1 w-[130px] h-[210px] bg-violet-900 bg-[url('../Assets/Other/Polos.png')] bg-center bg-[length:110%] flex flex-col border-l border-black/30 overflow-hidden shrink-0"
+        >
+          <div
+            class="nameholder w-full h-[24px] px-1.5 flex justify-center items-center bg-[#18181b]/95 text-[15px] tracking-wide text-white shrink-0 border-b border-white/10"
+          >
+            <h2 class="sr-only">Red 3</h2>
+            <div id="outputContainer" class="truncate">
+              <p id="output8" class="truncate"></p>
+            </div>
+          </div>
+          <div
+            id="image-display-13"
+            class="image-display flex-1 w-full overflow-hidden"
+          ></div>
+        </div>
+
+        <div
+          class="pick1 w-[130px] h-[210px] bg-violet-900 bg-[url('../Assets/Other/Polos.png')] bg-center bg-[length:110%] flex flex-col border-l border-black/30 overflow-hidden shrink-0"
+        >
+          <div
+            class="nameholder w-full h-[24px] px-1.5 flex justify-center items-center bg-[#18181b]/95 text-[15px] tracking-wide text-white shrink-0 border-b border-white/10"
+          >
+            <h2 class="sr-only">Red 4</h2>
+            <div id="outputContainer" class="truncate">
+              <p id="output7" class="truncate"></p>
+            </div>
+          </div>
+          <div
+            id="image-display-12"
+            class="image-display flex-1 w-full overflow-hidden"
+          ></div>
+        </div>
+
+        <div
+          class="pick1 w-[130px] h-[210px] bg-violet-900 bg-[url('../Assets/Other/Polos.png')] bg-center bg-[length:110%] flex flex-col border-l border-black/30 overflow-hidden shrink-0"
+        >
+          <div
+            class="nameholder w-full h-[24px] px-1.5 flex justify-center items-center bg-[#18181b]/95 text-[15px] tracking-wide text-white shrink-0 border-b border-white/10"
+          >
+            <h2 class="sr-only">Red 5</h2>
+            <div id="outputContainer" class="truncate">
+              <p id="output6" class="truncate"></p>
+            </div>
+          </div>
+          <div
+            id="image-display-11"
+            class="image-display flex-1 w-full overflow-hidden"
+          ></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== OPERATOR CONTROL PANEL ==================== -->
+    <section
+      class="max-w-[1590px] mx-auto mt-4 bg-slate-900/95 text-white rounded-xl p-4 shadow-xl border border-white/15 font-sans"
+    >
+      <!-- Top Action Bar -->
+      <div
+        class="control flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-white/10"
+      >
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-sm font-bold tracking-wider uppercase text-emerald-400 mr-2">
+            CONTROL
+          </h1>
+          <button
+            class="controlbutton px-3 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white rounded-lg border border-white/15 cursor-pointer transition"
+            onclick="resetAllDropdowns()"
+          >
+            Reset Pick
+          </button>
+          <button
+            class="controlbutton px-3 py-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white rounded-lg border border-white/15 cursor-pointer transition"
+            onclick="resetInputs()"
+          >
+            Reset Nick
+          </button>
+          <button
+            class="controlbutton px-3 py-1.5 text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white rounded-lg cursor-pointer transition"
+            onclick="switchInputs()"
+          >
+            Switch Nickname
+          </button>
+          <button
+            class="controlbutton px-3 py-1.5 text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg cursor-pointer transition"
+            onclick="switchAll()"
+          >
+            Switch Team
+          </button>
+          <button
+            class="controlbutton px-3 py-1.5 text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white rounded-lg cursor-pointer transition"
+            onclick="resetContent()"
+          >
+            Reset
+          </button>
+        </div>
+
+        <input
+          type="text"
+          id="tournamentnamemid"
+          class="tournamentnamebox w-full sm:w-[260px] px-3 py-1.5 text-xs bg-slate-800 text-white placeholder-slate-400 rounded-lg border border-white/15 focus:outline-none focus:border-emerald-400"
+          placeholder="Masukkan nama turnamen di sini"
+        />
+      </div>
+
+      <!-- Main Control Grid -->
+      <div class="allcontrol grid grid-cols-1 xl:grid-cols-12 gap-4 mt-4">
+        <!-- LEFT SIDE GROUP -->
+        <div
+          class="xl:col-span-6 bg-slate-800/70 rounded-xl p-3.5 border border-sky-500/30"
+        >
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">
+              Left Side Controls
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Left Nicknames -->
+            <div class="bluesidecontrol space-y-1.5">
+              <h2 class="text-xs font-semibold text-slate-300 mb-2">Nickname</h2>
+              <div class="flex items-center gap-1.5">
+                <label for="input1" class="w-4 text-xs text-slate-400">1</label>
+                <input
+                  type="text"
+                  id="input1"
+                  oninput="updateOutput()"
+                  placeholder="Player 1"
+                  class="w-full px-2 py-1 text-xs bg-slate-900 text-white rounded border border-white/10 focus:outline-none focus:border-sky-400"
+                />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="input2" class="w-4 text-xs text-slate-400">2</label>
+                <input
+                  type="text"
+                  id="input2"
+                  oninput="updateOutput()"
+                  placeholder="Player 2"
+                  class="w-full px-2 py-1 text-xs bg-slate-900 text-white rounded border border-white/10 focus:outline-none focus:border-sky-400"
+                />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="input3" class="w-4 text-xs text-slate-400">3</label>
+                <input
+                  type="text"
+                  id="input3"
+                  oninput="updateOutput()"
+                  placeholder="Player 3"
+                  class="w-full px-2 py-1 text-xs bg-slate-900 text-white rounded border border-white/10 focus:outline-none focus:border-sky-400"
+                />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="input4" class="w-4 text-xs text-slate-400">4</label>
+                <input
+                  type="text"
+                  id="input4"
+                  oninput="updateOutput()"
+                  placeholder="Player 4"
+                  class="w-full px-2 py-1 text-xs bg-slate-900 text-white rounded border border-white/10 focus:outline-none focus:border-sky-400"
+                />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="input5" class="w-4 text-xs text-slate-400">5</label>
+                <input
+                  type="text"
+                  id="input5"
+                  oninput="updateOutput()"
+                  placeholder="Player 5"
+                  class="w-full px-2 py-1 text-xs bg-slate-900 text-white rounded border border-white/10 focus:outline-none focus:border-sky-400"
+                />
+              </div>
+            </div>
+
+            <!-- Blue Picks -->
+            <div class="bluesidepick">
+              <div class="dropdowns-container space-y-1.5">
+                <h2 class="text-xs font-semibold text-slate-300 mb-2">Pick</h2>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-1" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-sky-400" placeholder="Blue Side Pick 1" oninput="filterDropdown(1)" />
+                  <div id="dropdown-items-1" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-2" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-sky-400" placeholder="Blue Side Pick 2" oninput="filterDropdown(2)" />
+                  <div id="dropdown-items-2" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-3" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-sky-400" placeholder="Blue Side Pick 3" oninput="filterDropdown(3)" />
+                  <div id="dropdown-items-3" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-4" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-sky-400" placeholder="Blue Side Pick 4" oninput="filterDropdown(4)" />
+                  <div id="dropdown-items-4" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-5" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-sky-400" placeholder="Blue Side Pick 5" oninput="filterDropdown(5)" />
+                  <div id="dropdown-items-5" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Blue Bans -->
+            <div class="bluesideban">
+              <div class="dropdowns-container space-y-1.5">
+                <h2 class="text-xs font-semibold text-slate-300 mb-2">Ban</h2>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-6" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-sky-400" placeholder="Blue Side Ban 1" oninput="filterDropdown(6)" />
+                  <div id="dropdown-items-6" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-7" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-sky-400" placeholder="Blue Side Ban 2" oninput="filterDropdown(7)" />
+                  <div id="dropdown-items-7" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-8" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-sky-400" placeholder="Blue Side Ban 3" oninput="filterDropdown(8)" />
+                  <div id="dropdown-items-8" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-9" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-sky-400" placeholder="Blue Side Ban 4" oninput="filterDropdown(9)" />
+                  <div id="dropdown-items-9" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-10" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-sky-400" placeholder="Blue Side Ban 5" oninput="filterDropdown(10)" />
+                  <div id="dropdown-items-10" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Blue Team Info & Win Check -->
+          <div class="bluelast mt-3 pt-3 border-t border-white/10">
+            <div class="container flex flex-wrap items-center justify-between gap-2">
+              <div class="input-container flex flex-wrap items-center gap-2">
+                <input
+                  id="team1"
+                  type="text"
+                  value=""
+                  placeholder="Nama Tim Biru"
+                  oninput="updateTeamName()"
+                  class="px-2.5 py-1.5 text-xs bg-slate-900 text-white placeholder-slate-400 rounded border border-white/10 focus:outline-none focus:border-sky-400"
+                />
+                <input
+                  id="class1"
+                  type="text"
+                  placeholder="Kelas Tim Biru"
+                  oninput="updateClassName()"
+                  class="px-2.5 py-1.5 text-xs bg-slate-900 text-white placeholder-slate-400 rounded border border-white/10 focus:outline-none focus:border-sky-400"
+                />
+              </div>
+
+              <div class="checkbox-container flex items-center gap-2">
+                <h4 class="text-xs font-semibold text-slate-300">Win=Check</h4>
+                <label class="px-2 py-1 text-xs bg-slate-900 rounded border border-white/10 cursor-pointer flex items-center gap-1">
+                  <input type="checkbox" id="checkbox1" onclick="toggleImage('extraImage1')" />1
+                </label>
+                <label class="px-2 py-1 text-xs bg-slate-900 rounded border border-white/10 cursor-pointer flex items-center gap-1">
+                  <input type="checkbox" id="checkbox2" onclick="toggleImage('extraImage2')" />2
+                </label>
+                <label class="px-2 py-1 text-xs bg-slate-900 rounded border border-white/10 cursor-pointer flex items-center gap-1">
+                  <input type="checkbox" id="checkbox3" onclick="toggleImage('extraImage3')" />3
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE GROUP -->
+        <div
+          class="xl:col-span-6 bg-slate-800/70 rounded-xl p-3.5 border border-rose-500/30"
+        >
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-400">
+              Right Side Controls
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Red Nicknames -->
+            <div class="redsidecontrol space-y-1.5">
+              <h2 class="text-xs font-semibold text-slate-300 mb-2">Nickname</h2>
+              <div class="flex items-center gap-1.5">
+                <label for="input6" class="w-4 text-xs text-slate-400">1</label>
+                <input
+                  type="text"
+                  id="input6"
+                  oninput="updateOutput()"
+                  placeholder="Player 1"
+                  class="w-full px-2 py-1 text-xs bg-slate-900 text-white rounded border border-white/10 focus:outline-none focus:border-rose-400"
+                />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="input7" class="w-4 text-xs text-slate-400">2</label>
+                <input
+                  type="text"
+                  id="input7"
+                  oninput="updateOutput()"
+                  placeholder="Player 2"
+                  class="w-full px-2 py-1 text-xs bg-slate-900 text-white rounded border border-white/10 focus:outline-none focus:border-rose-400"
+                />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="input8" class="w-4 text-xs text-slate-400">3</label>
+                <input
+                  type="text"
+                  id="input8"
+                  oninput="updateOutput()"
+                  placeholder="Player 3"
+                  class="w-full px-2 py-1 text-xs bg-slate-900 text-white rounded border border-white/10 focus:outline-none focus:border-rose-400"
+                />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="input9" class="w-4 text-xs text-slate-400">4</label>
+                <input
+                  type="text"
+                  id="input9"
+                  oninput="updateOutput()"
+                  placeholder="Player 4"
+                  class="w-full px-2 py-1 text-xs bg-slate-900 text-white rounded border border-white/10 focus:outline-none focus:border-rose-400"
+                />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="input10" class="w-4 text-xs text-slate-400">5</label>
+                <input
+                  type="text"
+                  id="input10"
+                  oninput="updateOutput()"
+                  placeholder="Player 5"
+                  class="w-full px-2 py-1 text-xs bg-slate-900 text-white rounded border border-white/10 focus:outline-none focus:border-rose-400"
+                />
+              </div>
+            </div>
+
+            <!-- Red Picks -->
+            <div class="redesidepick">
+              <div class="dropdowns-container space-y-1.5">
+                <h2 class="text-xs font-semibold text-slate-300 mb-2">Pick</h2>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-11" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-rose-400" placeholder="Red Side Pick 1" oninput="filterDropdown(11)" />
+                  <div id="dropdown-items-11" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-12" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-rose-400" placeholder="Red Side Pick 2" oninput="filterDropdown(12)" />
+                  <div id="dropdown-items-12" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-13" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-rose-400" placeholder="Red Side Pick 3" oninput="filterDropdown(13)" />
+                  <div id="dropdown-items-13" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-14" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-rose-400" placeholder="Red Side Pick 4" oninput="filterDropdown(14)" />
+                  <div id="dropdown-items-14" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-15" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-rose-400" placeholder="Red Side Pick 5" oninput="filterDropdown(15)" />
+                  <div id="dropdown-items-15" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Red Bans -->
+            <div class="redesideban">
+              <div class="dropdowns-container space-y-1.5">
+                <h2 class="text-xs font-semibold text-slate-300 mb-2">Ban</h2>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-16" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-rose-400" placeholder="Red Side Ban 1" oninput="filterDropdown(16)" />
+                  <div id="dropdown-items-16" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-17" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-rose-400" placeholder="Red Side Ban 2" oninput="filterDropdown(17)" />
+                  <div id="dropdown-items-17" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-18" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-rose-400" placeholder="Red Side Ban 3" oninput="filterDropdown(18)" />
+                  <div id="dropdown-items-18" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-19" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-rose-400" placeholder="Red Side Ban 4" oninput="filterDropdown(19)" />
+                  <div id="dropdown-items-19" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+                <div class="dropdown-container relative w-full">
+                  <input type="text" id="search-20" class="dropdown w-full px-2 py-1 text-xs bg-slate-900 text-white placeholder-slate-500 rounded border border-white/10 focus:outline-none focus:border-rose-400" placeholder="Red Side Ban 5" oninput="filterDropdown(20)" />
+                  <div id="dropdown-items-20" class="dropdown-items absolute left-0 right-0 mt-0.5 max-h-[120px] overflow-y-auto bg-white rounded shadow-lg z-20"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Red Team Info & Win Check -->
+          <div class="redlast mt-3 pt-3 border-t border-white/10">
+            <div class="container flex flex-wrap items-center justify-between gap-2">
+              <div class="input-container flex flex-wrap items-center gap-2">
+                <input
+                  id="team2"
+                  type="text"
+                  value=""
+                  placeholder="Nama Tim Merah"
+                  oninput="updateTeamName()"
+                  class="px-2.5 py-1.5 text-xs bg-slate-900 text-white placeholder-slate-400 rounded border border-white/10 focus:outline-none focus:border-rose-400"
+                />
+                <input
+                  id="class2"
+                  type="text"
+                  placeholder="Kelas Tim Merah"
+                  oninput="updateClassName()"
+                  class="px-2.5 py-1.5 text-xs bg-slate-900 text-white placeholder-slate-400 rounded border border-white/10 focus:outline-none focus:border-rose-400"
+                />
+              </div>
+
+              <div class="checkbox-container flex items-center gap-2">
+                <h4 class="text-xs font-semibold text-slate-300">Win=Check</h4>
+                <label class="px-2 py-1 text-xs bg-slate-900 rounded border border-white/10 cursor-pointer flex items-center gap-1">
+                  <input type="checkbox" id="checkbox4" onclick="toggleImage('extraImage4')" />1
+                </label>
+                <label class="px-2 py-1 text-xs bg-slate-900 rounded border border-white/10 cursor-pointer flex items-center gap-1">
+                  <input type="checkbox" id="checkbox5" onclick="toggleImage('extraImage5')" />2
+                </label>
+                <label class="px-2 py-1 text-xs bg-slate-900 rounded border border-white/10 cursor-pointer flex items-center gap-1">
+                  <input type="checkbox" id="checkbox6" onclick="toggleImage('extraImage6')" />3
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
